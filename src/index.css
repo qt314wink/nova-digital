@@ -1,0 +1,326 @@
+@import "tailwindcss";
+
+@theme {
+  --color-neo-orange: #FF6B35;
+  --color-neo-blue: #004E89;
+  --color-neo-black: #1A1A2E;
+  --color-neo-bg: #F5F5F5;
+  --color-neo-surface: #FFFFFF;
+  --color-neo-success: #06D6A0;
+  --color-neo-warning: #FFD166;
+  --color-neo-danger: #EF476F;
+  --color-neo-purple: #9D4EDD;
+  --color-neo-cyan: #00B4D8;
+
+  --font-heading: 'Space Grotesk', system-ui, sans-serif;
+  --font-body: 'Inter', system-ui, sans-serif;
+  --font-display: 'Clash Display', 'Space Grotesk', system-ui, sans-serif;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    font-family: var(--font-body);
+    background-color: var(--color-neo-bg);
+    color: var(--color-neo-black);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    font-family: var(--font-heading);
+    font-weight: 700;
+    letter-spacing: -0.02em;
+  }
+
+  ::selection {
+    background-color: var(--color-neo-orange);
+    color: white;
+  }
+
+  ::-webkit-scrollbar {
+    width: 12px;
+  }
+
+  ::-webkit-scrollbar-track {
+    background: var(--color-neo-bg);
+    border-left: 3px solid var(--color-neo-black);
+  }
+
+  ::-webkit-scrollbar-thumb {
+    background: var(--color-neo-black);
+    border: 2px solid var(--color-neo-bg);
+  }
+
+  ::-webkit-scrollbar-thumb:hover {
+    background: var(--color-neo-orange);
+  }
+}
+
+@layer components {
+  .neo-border {
+    border: 3px solid #1A1A2E;
+  }
+
+  .neo-shadow {
+    box-shadow: 6px 6px 0px 0px #1A1A2E;
+  }
+
+  .neo-shadow-sm {
+    box-shadow: 3px 3px 0px 0px #1A1A2E;
+  }
+
+  .neo-shadow-lg {
+    box-shadow: 10px 10px 0px 0px #1A1A2E;
+  }
+
+  .neo-shadow-colored {
+    box-shadow: 6px 6px 0px 0px #FF6B35;
+  }
+
+  .neo-card {
+    border: 3px solid #1A1A2E;
+    background-color: #FFFFFF;
+    box-shadow: 6px 6px 0px 0px #1A1A2E;
+    transition: all 0.15s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+
+  .neo-card:hover {
+    box-shadow: 8px 8px 0px 0px #1A1A2E;
+    transform: translate(-2px, -2px);
+  }
+
+  .neo-card:active {
+    box-shadow: 2px 2px 0px 0px #1A1A2E;
+    transform: translate(4px, 4px);
+  }
+
+  .neo-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0.75rem 1.5rem;
+    font-weight: 700;
+    font-size: 0.875rem;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    border: 3px solid #1A1A2E;
+    background-color: #FF6B35;
+    color: white;
+    cursor: pointer;
+    box-shadow: 6px 6px 0px 0px #1A1A2E;
+    transition: all 0.15s cubic-bezier(0.4, 0, 0.2, 1);
+    font-family: var(--font-heading);
+  }
+
+  .neo-button:hover {
+    box-shadow: 8px 8px 0px 0px #1A1A2E;
+    transform: translate(-2px, -2px);
+  }
+
+  .neo-button:active {
+    box-shadow: 2px 2px 0px 0px #1A1A2E;
+    transform: translate(4px, 4px);
+  }
+
+  .neo-button-secondary {
+    background-color: #004E89;
+  }
+
+  .neo-button-outline {
+    background-color: transparent;
+    color: #1A1A2E;
+  }
+
+  .neo-button-success {
+    background-color: #06D6A0;
+  }
+
+  .neo-button-danger {
+    background-color: #EF476F;
+  }
+
+  .neo-input {
+    width: 100%;
+    padding: 0.75rem 1rem;
+    background-color: #FFFFFF;
+    border: 3px solid #1A1A2E;
+    color: #1A1A2E;
+    box-shadow: 3px 3px 0px 0px #1A1A2E;
+    transition: all 0.15s ease;
+  }
+
+  .neo-input:focus {
+    box-shadow: 6px 6px 0px 0px #1A1A2E;
+    transform: translate(-1px, -1px);
+    outline: none;
+  }
+
+  .neo-input::placeholder {
+    color: rgba(26, 26, 46, 0.4);
+  }
+
+  .neo-badge {
+    display: inline-flex;
+    align-items: center;
+    padding: 0.25rem 0.75rem;
+    font-size: 0.75rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    border: 3px solid #1A1A2E;
+    background-color: #FFD166;
+    box-shadow: 3px 3px 0px 0px #1A1A2E;
+  }
+
+  .neo-badge-success {
+    background-color: #06D6A0;
+    color: white;
+  }
+
+  .neo-badge-danger {
+    background-color: #EF476F;
+    color: white;
+  }
+
+  .neo-badge-info {
+    background-color: #004E89;
+    color: white;
+  }
+
+  .neo-section {
+    padding-top: 5rem;
+    padding-bottom: 5rem;
+    padding-left: 1rem;
+    padding-right: 1rem;
+  }
+
+  .neo-container {
+    max-width: 80rem;
+    margin-left: auto;
+    margin-right: auto;
+  }
+
+  .neo-title {
+    font-size: 2.25rem;
+    font-weight: 700;
+    letter-spacing: -0.025em;
+    font-family: var(--font-display);
+  }
+
+  .neo-subtitle {
+    font-size: 1.25rem;
+    font-weight: 700;
+    font-family: var(--font-heading);
+  }
+
+  .tilt-3d {
+    transform-style: preserve-3d;
+    perspective: 1000px;
+  }
+
+  .tilt-3d-inner {
+    transition: transform 0.3s ease;
+    transform-style: preserve-3d;
+  }
+
+  .dragging {
+    opacity: 0.8;
+    transform: scale(0.95) rotate(2deg);
+    cursor: grabbing;
+  }
+
+  .drag-over {
+    border: 3px dashed #FF6B35;
+    background-color: rgba(255, 107, 53, 0.1);
+  }
+
+  .text-stroke {
+    -webkit-text-stroke: 2px #1A1A2E;
+    color: transparent;
+  }
+
+  .text-stroke-white {
+    -webkit-text-stroke: 2px white;
+    color: transparent;
+  }
+
+  .pattern-grid {
+    background-image: 
+      linear-gradient(#1A1A2E 1px, transparent 1px),
+      linear-gradient(90deg, #1A1A2E 1px, transparent 1px);
+    background-size: 40px 40px;
+    background-position: -1px -1px;
+  }
+
+  .pattern-dots {
+    background-image: radial-gradient(#1A1A2E 2px, transparent 2px);
+    background-size: 24px 24px;
+  }
+
+  .pattern-diagonal {
+    background-image: repeating-linear-gradient(
+      45deg,
+      transparent,
+      transparent 10px,
+      rgba(26, 26, 46, 0.05) 10px,
+      rgba(26, 26, 46, 0.05) 20px
+    );
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+@media (min-width: 640px) {
+  .neo-section {
+    padding-left: 1.5rem;
+    padding-right: 1.5rem;
+  }
+  
+  .neo-title {
+    font-size: 3rem;
+  }
+  
+  .neo-subtitle {
+    font-size: 1.5rem;
+  }
+}
+
+@media (min-width: 1024px) {
+  .neo-section {
+    padding-left: 2rem;
+    padding-right: 2rem;
+  }
+  
+  .neo-title {
+    font-size: 3.75rem;
+  }
+  
+  .neo-subtitle {
+    font-size: 1.875rem;
+  }
+}
+
+@media (min-width: 1280px) {
+  .neo-section {
+    padding-left: 3rem;
+    padding-right: 3rem;
+  }
+  
+  .neo-title {
+    font-size: 4.5rem;
+  }
+  
+  .neo-subtitle {
+    font-size: 2.25rem;
+  }
+}
